@@ -1,5 +1,5 @@
 # Based on Renovate image
-FROM ghcr.io/renovatebot/renovate:45.4.0
+FROM ghcr.io/renovatebot/renovate:45.30.3
 
 # Become root
 USER 0
