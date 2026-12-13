@@ -128,10 +128,10 @@ RUN set -e; \
 # and every workspace gets its own. On each branch, Renovate's `bazel mod deps`
 # artifact update runs once for every updated MODULE.bazel that has a
 # MODULE.bazel.lock beside it, so a wide upgrade in a repo with many example
-# workspaces leaves dozens of idle JVMs resident, which
-# starves the GitHub runner. Have each server exit shortly after its last
-# command. Renovate fixes that command line, so set this in the system bazelrc,
-# which every Bazel invocation reads.
+# workspaces leaves dozens of idle JVMs resident, which starves the GitHub
+# runner. Have each server exit shortly after its last command. Renovate fixes
+# that command line, so set this in the system bazelrc, which every Bazel
+# invocation reads.
 RUN echo 'startup --max_idle_secs=15' >> /etc/bazel.bazelrc
 
 # Back to less privileged user
